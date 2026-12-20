@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>14 BBQ | כי אם זה לא בשר, זה מיותר!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo & Rubik for sharp, fun Hebrew typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       Design Tokens & Custom Styling
+       ================================ */
+    :root {
+      --bg-cream: #FFFDF2;
+      --pastel-yellow: #FFF3B0;
+      --bright-yellow: #FFE66D;
+      --pastel-blue: #CFE8FF;
+      --mid-blue: #6CB4EE;
+      --deep-blue: #1B263B;
+      --vegie-bg: #E9F7EF;
+      --vegie-border: #2D6A4F;
+      --vegie-accent: #40916C;
+      --accent-orange: #F4A261;
+      --accent-red: #E63946;
+      --green-release: #22C55E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(27, 38, 59, 0.06) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--deep-blue);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+    }
+
+    /* Neo-brutalist sharp clean cards & buttons */
+    .neo-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--deep-blue);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px var(--deep-blue);
+    }
+
+    .neo-card-soft {
+      background: #FFFFFF;
+      border: 2px solid var(--deep-blue);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px rgba(27, 38, 59, 0.92);
+    }
+
+    .neo-btn {
+      border: 2.5px solid var(--deep-blue);
+      border-radius: 8px;
+      box-shadow: 4px 4px 0px var(--deep-blue);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--deep-blue);
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0px rgba(27, 38, 59, 0.4);
+    }
+
+    .neo-input {
+      border: 2.5px solid var(--deep-blue);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--deep-blue);
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .neo-input:focus {
+      outline: none;
+      box-shadow: 3px 3px 0px var(--mid-blue);
+    }
+
+    /* Screen visibility transitions */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Basketball Court & Net Animations */
+    #net-group {
+      transform-origin: 150px 104px;
+    }
+
+    .net-swish {
+      animation: swishAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes swishAnim {
+      0% { transform: scaleY(1) skewX(0deg); }
+      25% { transform: scaleY(1.28) scaleX(0.86) skewX(4deg); }
+      55% { transform: scaleY(0.92) scaleX(1.08) skewX(-3deg); }
+      80% { transform: scaleY(1.06) scaleX(1deg); }
+      100% { transform: scaleY(1) skewX(0deg); }
+    }
+
+    .backboard-shake {
+      animation: rimShake 0.28s ease-in-out;
+    }
+
+    @keyframes rimShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    /* Flying steak projectile */
+    #steak-projectile {
+      position: absolute;
+      font-size: 2.3rem;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 20;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+      will-change: transform, left, top;
+    }
+
+    /* Pulse for release button */
+    .steak-btn-ready {
+      animation: gentlePulse 1.8s infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Shot feedback badge */
+    .shot-badge {
+      animation: badgePop 0.9s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+    }
+
+    @keyframes badgePop {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+      20% { opacity: 1; transform: translate(-50%, -60%) scale(1.12); }
+      75% { opacity: 1; transform: translate(-50%, -85%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(0.95); }
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 2rem);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      animation: toastSlide 0.25s ease-out;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(-16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body class="pb-28">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       STICKY HEADER (visible from Screen 2 onwards)
+       Includes clear Back Button on screens 2, 3, 4, and 5
+       ========================================================= -->
+  <header id="sticky-header" class="hidden sticky top-0 z-50 w-full bg-[#1B263B] text-white border-b-[3px] border-[#FFE66D] shadow-md">
+    <div class="max-w-md mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <!-- Right side: Back button + Brand/Name -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button
+          id="header-back-btn"
+          type="button"
+          class="hidden bg-[#CFE8FF] hover:bg-[#b7ddff] active:translate-y-[1px] text-[#1B263B] border-2 border-[#1B263B] rounded-md px-2.5 py-1.5 font-display font-black text-xs shadow-[2px_2px_0_#FFE66D] flex items-center gap-1 shrink-0 transition-all cursor-pointer"
+          aria-label="חזרה למסך הקודם"
+        >
+          <span class="text-sm leading-none">→</span>
+          <span>חזרה</span>
+        </button>
+
+        <div class="min-w-0">
+          <div class="font-display font-black text-base leading-none tracking-wide text-[#FFE66D]">14 BBQ</div>
+          <div id="header-guest-name" class="text-[11px] text-[#CFE8FF] font-semibold leading-tight truncate max-w-[115px]">אורחת</div>
+        </div>
+      </div>
+
+      <!-- Left side: Live Coin Balance -->
+      <div class="flex items-center gap-1.5 bg-[#FFF3B0] text-[#1B263B] border-2 border-[#1B263B] rounded-md px-2.5 py-1 shadow-[2px_2px_0_#6CB4EE] shrink-0">
+        <span class="text-base leading-none">🪙</span>
+        <span id="header-coins" class="font-display font-black text-lg leading-none">0</span>
+        <span class="text-[11px] font-bold">מטבעות</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container (Mobile-First) -->
+  <main class="max-w-md mx-auto px-4 pt-4">
+
+    <!-- =======================================================
+         SCREEN 1: WELCOME / OPENING
+         ======================================================= -->
+    <section id="screen-1" class="screen active">
+      <div class="mt-4 neo-card overflow-hidden">
+        <!-- Brand Hero Header -->
+        <div class="bg-[#1B263B] text-white p-6 text-center relative border-b-[3px] border-[#1B263B]">
+          <div class="inline-block bg-[#FFE66D] text-[#1B263B] font-display font-black text-xs px-3 py-1 rounded border-2 border-[#1B263B] mb-3 shadow-[2px_2px_0_#6CB4EE]">
+            🎂 יום הולדת 14 • חגיגת על האש
+          </div>
+          <h1 class="font-display font-black text-5xl tracking-tight text-[#FFE66D] drop-shadow-[3px_3px_0_#0D1522]">
+            14 BBQ
+          </h1>
+          <p class="mt-2 text-base font-bold text-[#CFE8FF]">
+            כי אם זה לא בשר, זה מיותר! 🔥
+          </p>
+        </div>
+
+        <!-- Event Details & Greeting -->
+        <div class="p-5 bg-[#FFFDF2] space-y-4">
+          <div class="bg-[#FFF3B0] border-2 border-[#1B263B] rounded-lg p-3.5 text-center shadow-[3px_3px_0_#1B263B]">
+            <p class="font-bold text-sm leading-relaxed text-[#1B263B]">
+              היי! איזה כיף שאת באה לחגוג איתי יום הולדת 14! 🎉<br />
+              לפני שמזמינים מהתפריט, קולעים סטייקים לסל, צוברים מטבעות, בוחרים שירים לפלייליסט ושולחים ישר למנגל!
+            </p>
+          </div>
+
+          <!-- Event Info Card -->
+          <div class="bg-[#CFE8FF] border-2 border-[#1B263B] rounded-lg p-4 space-y-2.5 shadow-[3px_3px_0_#1B263B]">
+            <div class="flex items-center justify-between border-b border-[#1B263B]/20 pb-2">
+              <span class="font-bold text-sm text-[#1B263B]">📅 תאריך</span>
+              <span class="font-display font-black text-sm text-[#1B263B]">10.1.27</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-[#1B263B]/20 pb-2">
+              <span class="font-bold text-sm text-[#1B263B]">⏰ שעה</span>
+              <span class="font-bold text-sm text-[#1B263B]">נעדכן בהמשך</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-[#1B263B]">📍 מיקום</span>
+              <span class="font-display font-black text-sm text-[#1B263B]">פארק הירקון</span>
+            </div>
+          </div>
+
+          <!-- Name Input -->
+          <div class="space-y-2 pt-1">
+            <label for="guest-name-input" class="block font-extrabold text-sm text-[#1B263B]">
+              מה השם שלך? <span class="text-[#E63946]">*</span>
+            </label>
+            <input
+              id="guest-name-input"
+              type="text"
+              placeholder="למשל: נועה לוי"
+              maxlength="30"
+              class="neo-input w-full px-4 py-3 text-base font-bold placeholder:text-slate-400"
+            />
+          </div>
+
+          <!-- CTA -->
+          <button
+            id="btn-start-game"
+            type="button"
+            class="neo-btn w-full bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-lg py-3.5 px-4 flex items-center justify-center gap-2"
+          >
+            <span>יאללה למגרש!</span>
+            <span>🥩🏀</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs font-semibold text-[#1B263B]/70 mt-4">
+        תפריט מלא • אזור Vegie BBQ 🌱 • 2K Steak Shot
+      </p>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 2: THE GAME (2K STEAK SHOT)
+         ======================================================= -->
+    <section id="screen-2" class="screen space-y-3">
+      <!-- Progress Header Card -->
+      <div class="neo-card-soft bg-[#CFE8FF] p-3 flex items-center justify-between">
+        <div>
+          <div id="game-mode-title" class="font-display font-black text-base text-[#1B263B]">
+            🏀 קולעים סטייקים לסל
+          </div>
+          <div id="game-mode-subtitle" class="text-xs font-bold text-[#1B263B]/80">
+            כל סל = 10 מטבעות • היעד: 100 מטבעות
+          </div>
+        </div>
+        <div class="bg-[#FFFFFF] border-2 border-[#1B263B] rounded px-2.5 py-1 font-display font-black text-sm text-[#1B263B]">
+          <span id="game-progress-text">0 / 100</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3.5 bg-white border-2 border-[#1B263B] rounded-full overflow-hidden shadow-[2px_2px_0_#1B263B]">
+        <div id="game-progress-bar" class="h-full bg-[#FFE66D] transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Fun Mode Banner (shown after returning from Screen 6) -->
+      <div id="fun-mode-banner" class="hidden bg-[#FFE66D] border-2 border-[#1B263B] rounded-lg p-2.5 text-center font-bold text-xs text-[#1B263B]">
+        🔥 מצב קליעות חופשי לכיף! ההזמנה שלך כבר נשלחה למנגל.
+      </div>
+
+      <!-- Court Stage -->
+      <div class="neo-card bg-gradient-to-b from-[#1B263B] via-[#2B4C7E] to-[#6CB4EE] relative overflow-hidden p-2 pt-3" style="height: 315px;">
+        <!-- Subtle stadium spotlight -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-36 bg-[#FFE66D]/20 blur-2xl rounded-full pointer-events-none"></div>
+
+        <!-- Shot Feedback Text (SWISH / SHORT / LONG) -->
+        <div id="shot-feedback-layer" class="absolute top-1/2 left-1/2 z-30 pointer-events-none"></div>
+
+        <!-- Professional NBA-style Hoop SVG -->
+        <svg id="hoop-svg" viewBox="0 0 300 180" class="w-full max-w-[300px] mx-auto block relative z-10">
+          <defs>
+            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.35" />
+              <stop offset="50%" style="stop-color:#CFE8FF;stop-opacity:0.18" />
+              <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0.28" />
+            </linearGradient>
+            <linearGradient id="poleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#0D1522" />
+              <stop offset="50%" style="stop-color:#334155" />
+              <stop offset="100%" style="stop-color:#0D1522" />
+            </linearGradient>
+          </defs>
+
+          <!-- Hoop Support Beam -->
+          <rect x="142" y="100" width="16" height="80" fill="url(#poleGrad)" />
+          <rect x="130" y="96" width="40" height="8" rx="2" fill="#0D1522" />
+
+          <!-- Backboard Group (shakes on brick/rim hit) -->
+          <g id="backboard-group">
+            <!-- Outer Frame -->
+            <rect x="65" y="14" width="170" height="106" rx="4" fill="url(#glassGrad)" stroke="#FFFFFF" stroke-width="5" />
+            <!-- Inner Glass Reflection Lines -->
+            <line x1="80" y1="22" x2="112" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="8" />
+            <line x1="100" y1="22" x2="124" y2="112" stroke="rgba(255,255,255,0.12)" stroke-width="4" />
+            <!-- Red Border Trim -->
+            <rect x="68" y="17" width="164" height="100" rx="2" fill="none" stroke="#E63946" stroke-width="2" opacity="0.85" />
+            <!-- NBA Shooter's Square -->
+            <rect x="122" y="62" width="56" height="44" fill="none" stroke="#E63946" stroke-width="4" />
+            <!-- Bottom protective pad -->
+            <rect x="65" y="112" width="170" height="10" rx="2" fill="#1B263B" stroke="#FFFFFF" stroke-width="1.5" />
+
+            <!-- White Net (animates on swish) -->
+            <g id="net-group" stroke="#F8FAFC" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Outer silhouette strings -->
+              <path d="M122 106 L132 152" />
+              <path d="M178 106 L168 152" />
+              <!-- Criss-cross diamond mesh -->
+              <path d="M122 106 L142 128 L130 150" />
+              <path d="M134 106 L154 128 L142 152" />
+              <path d="M148 106 L166 128 L154 152" />
+              <path d="M162 106 L174 130 L166 150" />
+
+              <path d="M178 106 L158 128 L170 150" />
+              <path d="M166 106 L146 128 L158 152" />
+              <path d="M152 106 L134 128 L146 152" />
+              <path d="M138 106 L126 130 L134 150" />
+              <!-- Bottom rim loops -->
+              <path d="M131 152 Q150 158 169 152" stroke-width="2" />
+            </g>
+
+            <!-- Orange Rim Bracket & Ring -->
+            <rect x="142" y="101" width="16" height="8" rx="2" fill="#D9480F" />
+            <ellipse cx="150" cy="105" rx="30" ry="5.5" fill="none" stroke="#F97316" stroke-width="5.5" />
+            <ellipse cx="150" cy="105" rx="30" ry="5.5" fill="none" stroke="#FFEDD5" stroke-width="1" opacity="0.6" />
+          </g>
+        </svg>
+
+        <!-- Starting Court Floor Line -->
+        <div class="absolute bottom-0 left-0 right-0 h-14 bg-[#FFF3B0] border-t-[3px] border-[#1B263B] flex items-center justify-center">
+          <div class="w-40 h-20 border-2 border-[#1B263B]/30 rounded-full translate-y-8"></div>
+        </div>
+
+        <!-- Steak Projectile (always starts at bottom center) -->
+        <div id="steak-projectile" style="left: 50%; top: 268px;">🥩</div>
+      </div>
+
+      <!-- 2K Shot Meter Card -->
+      <div class="neo-card-soft bg-white p-3 space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-extrabold text-[#1B263B]">
+          <span>מד לחיצה 2K (שחרר בירוק!)</span>
+          <span id="meter-timer-label" class="font-display text-[#1B263B]/70">החזק ושחרר</span>
+        </div>
+
+        <!-- Meter Bar -->
+        <div class="relative w-full h-7 bg-[#E2E8F0] border-2 border-[#1B263B] rounded-md overflow-hidden">
+          <!-- Colored Zones -->
+          <div class="absolute inset-0 flex">
+            <div class="h-full bg-[#FCA5A5]/60" style="width: 44%;"></div>
+            <!-- Green Release Zone (approx 1.0s to 1.48s out of 2.1s) -->
+            <div class="h-full bg-[#22C55E] border-x-2 border-[#14532D] flex items-center justify-center" style="width: 24%;">
+              <span class="text-[10px] font-black text-white drop-shadow">ירוק!</span>
+            </div>
+            <div class="h-full bg-[#F87171]/70" style="width: 32%;"></div>
+          </div>
+
+          <!-- Moving Indicator Fill -->
+          <div id="shot-meter-fill" class="absolute top-0 bottom-0 right-0 bg-[#1B263B]/25 border-l-4 border-[#1B263B]" style="width: 0%;"></div>
+
+          <!-- Exact Marker Line -->
+          <div id="shot-meter-cursor" class="absolute top-0 bottom-0 w-1.5 bg-[#FFE66D] border border-[#1B263B] shadow" style="left: 0%;"></div>
+        </div>
+
+        <!-- Hold & Release Shoot Button -->
+        <button
+          id="btn-shoot-steak"
+          type="button"
+          class="neo-btn steak-btn-ready w-full bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-lg py-3.5 px-4 flex items-center justify-center gap-2 touch-none"
+        >
+          <span id="shoot-btn-icon" class="text-2xl">🥩</span>
+          <span id="shoot-btn-text">לחץ והחזק לזריקת סטייק!</span>
+        </button>
+
+        <p class="text-center text-[11px] font-bold text-[#1B263B]/75">
+          טיפ: לחיצה של בערך שנייה עד שנייה וחצי = <span class="text-[#16A34A]">SWISH!</span>
+        </p>
+      </div>
+
+      <!-- Actions Below Game -->
+      <div class="space-y-2 pt-1">
+        <!-- Main Continue Button (unlocked after reaching 100 coins & dessert shot) -->
+        <button
+          id="btn-go-to-menu"
+          type="button"
+          class="hidden neo-btn w-full bg-[#CFE8FF] hover:bg-[#b7ddff] text-[#1B263B] font-display font-black text-lg py-3 px-4 flex items-center justify-center gap-2"
+        >
+          <span>עבור לתפריט</span>
+          <span>🍽️</span>
+        </button>
+
+        <!-- Back to confirmation screen (only in Fun Mode) -->
+        <button
+          id="btn-back-to-confirm"
+          type="button"
+          class="hidden neo-btn w-full bg-[#FFE66D] text-[#1B263B] font-display font-black text-base py-2.5 px-4"
+        >
+          חזרה לסיכום ההזמנה ✅
+        </button>
+
+        <!-- Small Quick Skip Button for testing -->
+        <button
+          id="btn-skip-game"
+          type="button"
+          class="w-full py-2 text-xs font-bold text-[#1B263B]/70 underline decoration-2 underline-offset-4 hover:text-[#1B263B]"
+        >
+          דלג לתפריט עם 100 מטבעות
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 3: MENU (WOLT / TABIT STYLE)
+         ======================================================= -->
+    <section id="screen-3" class="screen space-y-4">
+      <!-- Intro Banner -->
+      <div class="neo-card-soft bg-[#FFF3B0] p-3 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-black text-lg text-[#1B263B]">התפריט שלנו 🔥</h2>
+          <p class="text-xs font-bold text-[#1B263B]/80">לחצי על מנה כדי להוסיף (✓) או להסיר</p>
+        </div>
+        <div id="dessert-bonus-pill" class="hidden bg-[#FFE66D] border-2 border-[#1B263B] rounded px-2 py-1 text-[11px] font-black text-[#1B263B] shadow-[2px_2px_0_#1B263B]">
+          🍰 קינוח בונוס!
+        </div>
+      </div>
+
+      <!-- Dynamic Menu Categories Container -->
+      <div id="menu-categories-container" class="space-y-5"></div>
+
+      <!-- Sticky Footer CTA for Menu -->
+      <div class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF2]/95 backdrop-blur border-t-[3px] border-[#1B263B] p-3">
+        <div class="max-w-md mx-auto flex items-center gap-2">
+          <button
+            id="btn-menu-to-songs"
+            type="button"
+            class="neo-btn flex-1 bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-base py-3 px-4 flex items-center justify-between"
+          >
+            <span>המשך לפלייליסט 🎵</span>
+            <span id="menu-footer-summary" class="text-xs font-extrabold bg-white border-2 border-[#1B263B] rounded px-2 py-0.5">
+              0 פריטים • 100 🪙
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 4: VIBE & PLAYLIST
+         ======================================================= -->
+    <section id="screen-4" class="screen space-y-4">
+      <div class="neo-card overflow-hidden">
+        <div class="bg-[#CFE8FF] border-b-[2.5px] border-[#1B263B] p-4">
+          <h2 class="font-display font-black text-xl text-[#1B263B]">🎵 אווירה ופלייליסט</h2>
+          <p class="text-xs font-bold text-[#1B263B]/80 mt-0.5">
+            בא לך לשמוע שירים שאת אוהבת ברקע? תכתבי עד 3 שירים!
+          </p>
+        </div>
+
+        <div class="p-4 bg-white space-y-3.5">
+          <div>
+            <label for="song-1" class="block text-xs font-extrabold text-[#1B263B] mb-1">שיר 1 (רשות)</label>
+            <input id="song-1" type="text" placeholder="שם השיר / זמר..." maxlength="60" class="neo-input w-full px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="song-2" class="block text-xs font-extrabold text-[#1B263B] mb-1">שיר 2 (רשות)</label>
+            <input id="song-2" type="text" placeholder="שם השיר / זמר..." maxlength="60" class="neo-input w-full px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="song-3" class="block text-xs font-extrabold text-[#1B263B] mb-1">שיר 3 (רשות)</label>
+            <input id="song-3" type="text" placeholder="שם השיר / זמר..." maxlength="60" class="neo-input w-full px-3 py-2.5 text-sm font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button
+          id="btn-songs-back"
+          type="button"
+          class="neo-btn bg-[#CFE8FF] hover:bg-[#b7ddff] text-[#1B263B] font-display font-black text-sm py-3 px-4"
+        >
+          → חזרה
+        </button>
+        <button
+          id="btn-songs-to-cart"
+          type="button"
+          class="neo-btn flex-1 bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-base py-3 px-4"
+        >
+          לסיכום ההזמנה 🛒
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 5: CART & SUMMARY
+         ======================================================= -->
+    <section id="screen-5" class="screen space-y-4">
+      <div class="neo-card overflow-hidden">
+        <div class="bg-[#1B263B] text-white p-4 flex items-center justify-between border-b-[2.5px] border-[#1B263B]">
+          <div>
+            <h2 class="font-display font-black text-xl text-[#FFE66D]">סיכום ההזמנה</h2>
+            <p id="cart-guest-label" class="text-xs font-bold text-[#CFE8FF]">עבור: אורחת</p>
+          </div>
+          <div class="bg-[#FFF3B0] text-[#1B263B] border-2 border-[#1B263B] rounded px-2.5 py-1 text-center">
+            <div class="text-[10px] font-bold leading-none">יתרה</div>
+            <div id="cart-remaining-coins" class="font-display font-black text-base leading-tight">0 🪙</div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-white space-y-4">
+          <!-- Selected Items by Category -->
+          <div id="cart-summary-list" class="space-y-3"></div>
+
+          <!-- Dessert Bonus Row -->
+          <div id="cart-dessert-row" class="hidden bg-[#FFF3B0] border-2 border-[#1B263B] rounded-lg p-3 flex items-center justify-between">
+            <div class="font-extrabold text-sm text-[#1B263B]">🍰 זריקת הקינוח - זכייה בבונוס!</div>
+            <span class="bg-[#22C55E] text-white text-xs font-black px-2 py-0.5 rounded border border-[#1B263B]">כלול!</span>
+          </div>
+
+          <!-- Songs Summary -->
+          <div id="cart-songs-box" class="hidden bg-[#CFE8FF] border-2 border-[#1B263B] rounded-lg p-3">
+            <div class="text-xs font-black text-[#1B263B] mb-1">🎵 השירים שביקשת:</div>
+            <ul id="cart-songs-list" class="text-sm font-bold text-[#1B263B] list-disc list-inside space-y-0.5"></ul>
+          </div>
+
+          <!-- Notes / Allergies -->
+          <div class="space-y-1.5 pt-1">
+            <label for="order-notes" class="block text-sm font-extrabold text-[#1B263B]">
+              הערות / אלרגיות / מידת עשייה:
+            </label>
+            <textarea
+              id="order-notes"
+              rows="2"
+              placeholder="למשל: בלי בצל, סטייק מדיום, רגישות לשומשום..."
+              maxlength="200"
+              class="neo-input w-full px-3 py-2.5 text-sm font-bold resize-none"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button
+          id="btn-cart-back"
+          type="button"
+          class="neo-btn bg-[#CFE8FF] hover:bg-[#b7ddff] text-[#1B263B] font-display font-black text-sm py-3 px-4"
+        >
+          → חזרה
+        </button>
+        <button
+          id="btn-submit-order"
+          type="button"
+          class="neo-btn flex-1 bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-base py-3.5 px-4 flex items-center justify-center gap-2"
+        >
+          <span id="submit-btn-text">שלח הזמנה למנגל 🔥</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 6: CONFIRMATION & SUCCESS
+         ======================================================= -->
+    <section id="screen-6" class="screen space-y-4">
+      <div class="neo-card overflow-hidden">
+        <div class="bg-[#22C55E] text-white p-5 text-center border-b-[2.5px] border-[#1B263B]">
+          <div class="text-5xl mb-2">🎉</div>
+          <h2 class="font-display font-black text-2xl">ההזמנה בדרך למנגל!</h2>
+          <p id="confirm-guest-greeting" class="text-sm font-bold mt-1 text-white/95">
+            מחכים לך בפארק הירקון ב-10.1.27!
+          </p>
+        </div>
+
+        <div class="p-4 bg-white space-y-3">
+          <div id="demo-mode-notice" class="hidden bg-[#FFF3B0] border-2 border-[#1B263B] rounded-lg p-2.5 text-center text-xs font-bold text-[#1B263B]">
+            ℹ️ מצב בדיקה מקומי: ההזמנה נשמרה בהצלחה (Google Sheets URL עדיין לא הוזן).
+          </div>
+
+          <!-- Full Order Recap -->
+          <div id="confirm-summary-content" class="space-y-2.5 text-sm"></div>
+
+          <div class="pt-2 space-y-2.5">
+            <button
+              id="btn-play-more-fun"
+              type="button"
+              class="neo-btn w-full bg-[#FFE66D] hover:bg-[#ffd83d] text-[#1B263B] font-display font-black text-base py-3.5 px-4 flex items-center justify-center gap-2"
+            >
+              <span>להמשיך לקלוע סטייקים לכיף 🥩🏀</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // GOOGLE SHEETS INTEGRATION (Backend)
+    // הדביקי כאן את כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "";
+
+    // =========================================================================
+    // MENU DATA
+    // =========================================================================
+    const MENU_CATEGORIES = [
+      {
+        id: "mains",
+        title: "עיקריות",
+        subtitle: "בשרים חמים מהגריל ותוספות קלאסיות",
+        theme: "default",
+        isMainCategory: true,
+        items: [
+          { id: "steak", name: "סטייק", price: 25, emoji: "🥩", desc: "עסיסי וצלוי בדיוק כמו שצריך" },
+          { id: "pargit", name: "פרגית", price: 20, emoji: "🍗", desc: "בתיבול הבית ישר מהמנגל" },
+          { id: "hotdog", name: "נקניקייה", price: 15, emoji: "🌭", desc: "קלאסית על האש" },
+          { id: "fries", name: "צ׳יפס", price: 20, emoji: "🍟", desc: "זהוב, פריך וממכר" },
+          { id: "salads", name: "סלטים", price: 20, emoji: "🥗", desc: "מבחר סלטים טריים וצבעוניים" }
+        ]
+      },
+      {
+        id: "vegie",
+        title: "Vegie BBQ 🌱",
+        subtitle: "אזור צמחוני טעים ומפנק",
+        theme: "vegie",
+        isMainCategory: true,
+        items: [
+          { id: "v_hotdog", name: "נקניקייה צמחונית", price: 15, emoji: "🌱", desc: "צמחונית וצלויה על הגריל" },
+          { id: "v_burger", name: "המבורגר צמחוני", price: 25, emoji: "🍔", desc: "קציצת הבית צמחונית ועסיסית" },
+          { id: "v_corn", name: "שניצל תירס", price: 20, emoji: "🌽", desc: "קריספי ומפנק" },
+          { id: "v_fries", name: "צ׳יפס", price: 20, emoji: "🍟", desc: "זהוב, פריך וממכר" },
+          { id: "v_salads", name: "סלטים", price: 20, emoji: "🥗", desc: "מבחר סלטים טריים וצבעוניים" }
+        ]
+      },
+      {
+        id: "sides",
+        title: "תוספות",
+        subtitle: "שיהיה במה לארוז הכל",
+        theme: "default",
+        isMainCategory: false,
+        items: [
+          { id: "pita", name: "פיתה", price: 10, emoji: "🥙", desc: "פיתה טרייה ורכה" },
+          { id: "bun", name: "לחמניה", price: 10, emoji: "🥖", desc: "לחמנייה טרייה" }
+        ]
+      },
+      {
+        id: "drinks",
+        title: "שתייה",
+        subtitle: "10 מטבעות לכל משקה קר",
+        theme: "default",
+        isMainCategory: false,
+        items: [
+          { id: "cola", name: "קולה", price: 10, emoji: "🥤", desc: "קר ומרענן" },
+          { id: "cola_zero", name: "קולה זירו", price: 10, emoji: "🥤", desc: "ללא סוכר" },
+          { id: "sprite", name: "ספרייט", price: 10, emoji: "🍋", desc: "לימון-ליים תוסס" },
+          { id: "sprite_zero", name: "ספרייט זירו", price: 10, emoji: "🍋", desc: "ללא סוכר" },
+          { id: "fanta", name: "פנטה", price: 10, emoji: "🍊", desc: "תפוזים תוסס" },
+          { id: "fanta_zero", name: "פנטה זירו", price: 10, emoji: "🍊", desc: "ללא סוכר" },
+          { id: "grapes", name: "ענבים", price: 10, emoji: "🍇", desc: "מתוק ומרענן" },
+          { id: "fusetea", name: "פיוז טי", price: 10, emoji: "🍑", desc: "תה קר אפרסק" },
+          { id: "water", name: "מים", price: 10, emoji: "💧", desc: "מים קרים" },
+          { id: "soda", name: "סודה", price: 10, emoji: "🫧", desc: "מוגז עדין" }
+        ]
+      },
+      {
+        id: "specials",
+        title: "מיוחדים",
+        subtitle: "נשנושים שווה לשים במרכז השולחן",
+        theme: "default",
+        isMainCategory: false,
+        items: [
+          { id: "spec_hotdog", name: "נשנוש נקניקיה", price: 10, emoji: "🍢", desc: "ביס חם וטעים" },
+          { id: "spec_wings", name: "כנפיים ברוטב הבית", price: 20, emoji: "🍗", desc: "דביק, עסיסי ומפנק" },
+          { id: "spec_nachos", name: "נאצ׳וס עם רוטב הבית", price: 15, emoji: "🌮", desc: "קריספי עם מטבל ביתי" }
+        ]
+      }
+    ];
+
+    // Flatten item map for quick lookup
+    const ITEMS_MAP = {};
+    MENU_CATEGORIES.forEach(cat => {
+      cat.items.forEach(item => {
+        ITEMS_MAP[item.id] = { ...item, categoryId: cat.id, categoryTitle: cat.title, isMainCategory: cat.isMainCategory };
+      });
+    });
+
+    // =========================================================================
+    // APP STATE (preserved across all Back/Forward navigation)
+    // =========================================================================
+    const state = {
+      currentScreen: 1,
+      guestName: "",
+      totalCoins: 0,           // coins earned (max 100 in order phase)
+      spentCoins: 0,           // coins spent on menu
+      selectedIds: new Set(),  // selected menu item IDs
+      dessertPhase: false,     // true when player hits 100 coins and takes bonus shot
+      dessertAttempted: false, // true after bonus shot is taken
+      dessertWon: false,       // true if bonus shot went in
+      funMode: false,          // true after order submission
+      funCoins: 0,             // unlimited coins counter in fun mode
+      songs: ["", "", ""],
+      notes: ""
+    };
+
+    // Shot meter configuration
+    const SHOT_MAX_MS = 2100;         // full bar duration
+    const GREEN_MIN_MS = 980;         // green zone start (~1.0s)
+    const GREEN_MAX_MS = 1490;        // green zone end (~1.5s)
+
+    let isCharging = false;
+    let isShooting = false;
+    let chargeStartTime = 0;
+    let chargeRaf = null;
+    let currentHoldMs = 0;
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const stickyHeader = document.getElementById("sticky-header");
+    const headerBackBtn = document.getElementById("header-back-btn");
+    const headerGuestName = document.getElementById("header-guest-name");
+    const headerCoins = document.getElementById("header-coins");
+    const guestNameInput = document.getElementById("guest-name-input");
+    const toastContainer = document.getElementById("toast-container");
+
+    // Game Elements
+    const gameModeTitle = document.getElementById("game-mode-title");
+    const gameModeSubtitle = document.getElementById("game-mode-subtitle");
+    const gameProgressText = document.getElementById("game-progress-text");
+    const gameProgressBar = document.getElementById("game-progress-bar");
+    const funModeBanner = document.getElementById("fun-mode-banner");
+    const steakProjectile = document.getElementById("steak-projectile");
+    const netGroup = document.getElementById("net-group");
+    const backboardGroup = document.getElementById("backboard-group");
+    const shotFeedbackLayer = document.getElementById("shot-feedback-layer");
+    const shotMeterFill = document.getElementById("shot-meter-fill");
+    const shotMeterCursor = document.getElementById("shot-meter-cursor");
+    const meterTimerLabel = document.getElementById("meter-timer-label");
+    const btnShootSteak = document.getElementById("btn-shoot-steak");
+    const shootBtnIcon = document.getElementById("shoot-btn-icon");
+    const shootBtnText = document.getElementById("shoot-btn-text");
+    const btnGoToMenu = document.getElementById("btn-go-to-menu");
+    const btnBackToConfirm = document.getElementById("btn-back-to-confirm");
+    const btnSkipGame = document.getElementById("btn-skip-game");
+
+    // Song & Notes inputs for preserving drafts when navigating Back
+    const song1Input = document.getElementById("song-1");
+    const song2Input = document.getElementById("song-2");
+    const song3Input = document.getElementById("song-3");
+    const orderNotesInput = document.getElementById("order-notes");
+
+    // =========================================================================
+    // HELPERS: NAVIGATION, STATE PRESERVATION, COINS, TOASTS
+    // =========================================================================
+    function syncDraftInputsToState() {
+      state.songs = [
+        song1Input.value.trim(),
+        song2Input.value.trim(),
+        song3Input.value.trim()
+      ];
+      state.notes = orderNotesInput.value.trim();
+    }
+
+    function getRemainingCoins() {
+      return Math.max(0, state.totalCoins - state.spentCoins);
+    }
+
+    function updateCoinsUI() {
+      if (state.funMode) {
+        headerCoins.textContent = state.funCoins;
+      } else if (state.currentScreen >= 3) {
+        headerCoins.textContent = getRemainingCoins();
+      } else {
+        headerCoins.textContent = state.totalCoins;
+      }
+
+      const menuFooterSummary = document.getElementById("menu-footer-summary");
+      if (menuFooterSummary) {
+        menuFooterSummary.textContent = `${state.selectedIds.size} פריטים • ${getRemainingCoins()} 🪙`;
+      }
+    }
+
+    function showScreen(screenNum) {
+      // Save drafts before leaving any screen
+      syncDraftInputsToState();
+
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById(`screen-${screenNum}`);
+      if (target) target.classList.add("active");
+      state.currentScreen = screenNum;
+
+      if (screenNum >= 2) {
+        stickyHeader.classList.remove("hidden");
+        headerGuestName.textContent = state.guestName || "אורחת";
+      } else {
+        stickyHeader.classList.add("hidden");
+      }
+
+      // Show prominent Back button on screens 2, 3, 4, and 5
+      if (screenNum >= 2 && screenNum <= 5) {
+        headerBackBtn.classList.remove("hidden");
+      } else {
+        headerBackBtn.classList.add("hidden");
+      }
+
+      // Refresh screen-specific UI cleanly without wiping state
+      if (screenNum === 2) {
+        updateGameHeaderUI();
+      } else if (screenNum === 3) {
+        renderMenu();
+      } else if (screenNum === 5) {
+        renderCart();
+      }
+
+      updateCoinsUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      const current = state.currentScreen;
+      if (current === 2) {
+        // In fun mode after submitting, Back goes to confirmation screen
+        if (state.funMode) {
+          showScreen(6);
+        } else {
+          showScreen(1);
+        }
+      } else if (current === 3) {
+        showScreen(2);
+      } else if (current === 4) {
+        showScreen(3);
+      } else if (current === 5) {
+        showScreen(4);
+      }
+    }
+
+    headerBackBtn.addEventListener("click", goBack);
+
+    function showToast(message, type = "info") {
+      const colors = {
+        info: "bg-[#1B263B] text-white border-[#FFE66D]",
+        error: "bg-[#E63946] text-white border-[#1B263B]",
+        success: "bg-[#22C55E] text-white border-[#1B263B]",
+        warning: "bg-[#FFE66D] text-[#1B263B] border-[#1B263B]"
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `toast-item neo-card-soft px-4 py-3 text-center font-extrabold text-sm border-[2.5px] mb-2 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      toastContainer.innerHTML = "";
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 2600);
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count = 70) {
+      const palette = ["#FFE66D", "#CFE8FF", "#1B263B", "#6CB4EE", "#22C55E", "#F4A261", "#E63946"];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 60,
+          w: 6 + Math.random() * 7,
+          h: 6 + Math.random() * 9,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 5,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      if (!confettiRaf) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30 && p.life > 0);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.vy += 0.06;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rot * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRaf = null;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 1 EVENTS
+    // =========================================================================
+    document.getElementById("btn-start-game").addEventListener("click", () => {
+      const name = guestNameInput.value.trim();
+      if (!name) {
+        showToast("קודם כל תרשמי את השם שלך! 😊", "warning");
+        guestNameInput.focus();
+        return;
+      }
+      state.guestName = name;
+      showScreen(2);
+    });
+
+    guestNameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        document.getElementById("btn-start-game").click();
+      }
+    });
+
+    // =========================================================================
+    // SCREEN 2: 2K STEAK SHOT GAME LOGIC
+    // =========================================================================
+    function updateGameHeaderUI() {
+      if (state.funMode) {
+        gameModeTitle.textContent = "🔥 קליעות חופשיות לכיף!";
+        gameModeSubtitle.textContent = "כל סל = +10 מטבעות להנאה בלבד";
+        gameProgressText.textContent = `${state.funCoins} 🪙`;
+        gameProgressBar.style.width = "100%";
+        gameProgressBar.className = "h-full bg-[#22C55E] transition-all duration-300";
+        funModeBanner.classList.remove("hidden");
+        btnGoToMenu.classList.add("hidden");
+        btnSkipGame.classList.add("hidden");
+        btnBackToConfirm.classList.remove("hidden");
+        shootBtnIcon.textContent = "🥩";
+        shootBtnText.textContent = "לחץ והחזק לזריקת סטייק!";
+        steakProjectile.textContent = "🥩";
+        btnShootSteak.disabled = false;
+        return;
+      }
+
+      if (state.dessertPhase && !state.dessertAttempted) {
+        gameModeTitle.textContent = "🍰 זריקת הקינוח! (בונוס)";
+        gameModeSubtitle.textContent = "הזדמנות אחת! שחררי בירוק כדי לזכות בקינוח!";
+        gameProgressText.textContent = "בונוס 🍰";
+        gameProgressBar.style.width = "100%";
+        gameProgressBar.className = "h-full bg-[#F4A261] transition-all duration-300";
+        shootBtnIcon.textContent = "🍰";
+        shootBtnText.textContent = "לחץ והחזק לזריקת הקינוח!";
+        steakProjectile.textContent = "🍰";
+        btnGoToMenu.classList.add("hidden");
+        return;
+      }
+
+      if (state.dessertAttempted) {
+        gameModeTitle.textContent = state.dessertWon ? "🎉 זכית בקינוח בונוס!" : "מוכנות להזמין!";
+        gameModeSubtitle.textContent = "צברת 100 מטבעות מלאים לתפריט!";
+        gameProgressText.textContent = "100 / 100";
+        gameProgressBar.style.width = "100%";
+        gameProgressBar.className = "h-full bg-[#22C55E] transition-all duration-300";
+        btnGoToMenu.classList.remove("hidden");
+        btnSkipGame.classList.add("hidden");
+        btnShootSteak.disabled = true;
+        shootBtnText.textContent = "הושלם! עבור לתפריט 👇";
+        steakProjectile.textContent = "🥩";
+        return;
+      }
+
+      // Normal phase (0 to 100)
+      gameModeTitle.textContent = "🏀 קולעים סטייקים לסל";
+      gameModeSubtitle.textContent = "כל סל = 10 מטבעות • היעד: 100 מטבעות";
+      gameProgressText.textContent = `${state.totalCoins} / 100`;
+      gameProgressBar.style.width = `${Math.min(100, state.totalCoins)}%`;
+      gameProgressBar.className = "h-full bg-[#FFE66D] transition-all duration-300";
+      steakProjectile.textContent = "🥩";
+      btnShootSteak.disabled = false;
+    }
+
+    function showShotFeedback(text, colorClass) {
+      shotFeedbackLayer.innerHTML = `<div class="shot-badge font-display font-black text-3xl whitespace-nowrap drop-shadow-[0_3px_0_rgba(0,0,0,0.65)] ${colorClass}">${text}</div>`;
+    }
+
+    function resetSteakPosition() {
+      steakProjectile.style.left = "50%";
+      steakProjectile.style.top = "268px";
+      steakProjectile.style.transform = "translate(-50%, -50%) scale(1) rotate(0deg)";
+    }
+
+    function resetMeter() {
+      shotMeterFill.style.width = "0%";
+      shotMeterCursor.style.left = "0%";
+      meterTimerLabel.textContent = "החזק ושחרר";
+      meterTimerLabel.className = "font-display text-[#1B263B]/70";
+    }
+
+    function updateChargeMeter() {
+      if (!isCharging) return;
+      currentHoldMs = performance.now() - chargeStartTime;
+      const pct = Math.min(100, (currentHoldMs / SHOT_MAX_MS) * 100);
+      shotMeterFill.style.width = `${pct}%`;
+      shotMeterCursor.style.left = `calc(${pct}% - 3px)`;
+
+      if (currentHoldMs >= GREEN_MIN_MS && currentHoldMs <= GREEN_MAX_MS) {
+        meterTimerLabel.textContent = "עכשיו! ירוק! 🟢";
+        meterTimerLabel.className = "font-display text-[#16A34A] font-black";
+      } else if (currentHoldMs > GREEN_MAX_MS) {
+        meterTimerLabel.textContent = "חזק מדי! 🔴";
+        meterTimerLabel.className = "font-display text-[#E63946] font-black";
+      } else {
+        meterTimerLabel.textContent = "טוען כוח...";
+        meterTimerLabel.className = "font-display text-[#1B263B]";
+      }
+
+      if (currentHoldMs >= SHOT_MAX_MS) {
+        releaseShot();
+        return;
+      }
+      chargeRaf = requestAnimationFrame(updateChargeMeter);
+    }
+
+    function startCharge(e) {
+      if (isShooting || isCharging || btnShootSteak.disabled) return;
+      if (e) e.preventDefault();
+      isCharging = true;
+      chargeStartTime = performance.now();
+      currentHoldMs = 0;
+      btnShootSteak.classList.remove("steak-btn-ready");
+      chargeRaf = requestAnimationFrame(updateChargeMeter);
+    }
+
+    function releaseShot(e) {
+      if (!isCharging || isShooting) return;
+      if (e) e.preventDefault();
+      isCharging = false;
+      cancelAnimationFrame(chargeRaf);
+      isShooting = true;
+
+      let result = "make";
+      if (currentHoldMs < GREEN_MIN_MS) {
+        result = "short";
+      } else if (currentHoldMs > GREEN_MAX_MS) {
+        result = "long";
+      }
+
+      animateSteakShot(result);
+    }
+
+    function animateSteakShot(result) {
+      const startX = 50; // %
+      const startY = 268; // px
+      const apexY = result === "short" ? 132 : result === "long" ? 26 : 38;
+      const endY = result === "short" ? 205 : result === "long" ? 170 : 162;
+
+      const duration = 680;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        let x = startX;
+        let y = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * apexY + t * t * endY;
+        let scale = 1 - t * 0.34;
+        let rot = t * 420;
+
+        if (result === "long" && t > 0.55) {
+          const bt = (t - 0.55) / 0.45;
+          x = 50 + bt * 26;
+          y = 85 + bt * 110;
+        } else if (result === "short" && t > 0.65) {
+          const bt = (t - 0.65) / 0.35;
+          y = 148 + bt * 100;
+        }
+
+        steakProjectile.style.left = `${x}%`;
+        steakProjectile.style.top = `${y}px`;
+        steakProjectile.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`;
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          handleShotOutcome(result);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function handleShotOutcome(result) {
+      if (result === "make") {
+        netGroup.classList.remove("net-swish");
+        void netGroup.offsetWidth;
+        netGroup.classList.add("net-swish");
+
+        showShotFeedback("SWISH! 🔥", "text-[#FFE66D]");
+        launchConfetti(30);
+
+        if (state.funMode) {
+          state.funCoins += 10;
+          updateCoinsUI();
+          updateGameHeaderUI();
+        } else if (state.dessertPhase && !state.dessertAttempted) {
+          state.dessertWon = true;
+          state.dessertAttempted = true;
+          showToast("יש! קלעת את זריקת הקינוח! 🍰", "success");
+          updateGameHeaderUI();
+        } else {
+          state.totalCoins = Math.min(100, state.totalCoins + 10);
+          updateCoinsUI();
+          if (state.totalCoins >= 100) {
+            state.dessertPhase = true;
+            showToast("הגעת ל-100 מטבעות! עכשיו זריקת הקינוח! 🍰", "warning");
+          }
+          updateGameHeaderUI();
+        }
+      } else if (result === "short") {
+        showShotFeedback("קצר מדי!", "text-[#FCA5A5]");
+        if (state.dessertPhase && !state.dessertAttempted) {
+          state.dessertAttempted = true;
+          state.dessertWon = false;
+          showToast("אוי כמעט! אבל יש לך 100 מטבעות לארוחה מעולה!", "info");
+          updateGameHeaderUI();
+        }
+      } else {
+        backboardGroup.classList.remove("backboard-shake");
+        void backboardGroup.offsetWidth;
+        backboardGroup.classList.add("backboard-shake");
+
+        showShotFeedback("חזק מדי!", "text-[#FCA5A5]");
+        if (state.dessertPhase && !state.dessertAttempted) {
+          state.dessertAttempted = true;
+          state.dessertWon = false;
+          showToast("אוי חזק מדי! אבל יש לך 100 מטבעות לארוחה מעולה!", "info");
+          updateGameHeaderUI();
+        }
+      }
+
+      setTimeout(() => {
+        resetSteakPosition();
+        resetMeter();
+        isShooting = false;
+        if (!btnShootSteak.disabled) {
+          btnShootSteak.classList.add("steak-btn-ready");
+        }
+      }, 450);
+    }
+
+    // Bind pointer events for both Mobile touch & Desktop mouse
+    btnShootSteak.addEventListener("pointerdown", startCharge);
+    window.addEventListener("pointerup", releaseShot);
+    window.addEventListener("pointercancel", releaseShot);
+
+    btnGoToMenu.addEventListener("click", () => {
+      showScreen(3);
+    });
+
+    btnBackToConfirm.addEventListener("click", () => {
+      showScreen(6);
+    });
+
+    btnSkipGame.addEventListener("click", () => {
+      state.totalCoins = 100;
+      state.dessertPhase = true;
+      state.dessertAttempted = true;
+      showScreen(3);
+      showToast("קיבלת 100 מטבעות לתפריט! תהני 😋", "success");
+    });
+
+    // =========================================================================
+    // SCREEN 3: MENU RENDER & SELECTION
+    // =========================================================================
+    function renderMenu() {
+      const container = document.getElementById("menu-categories-container");
+      container.innerHTML = "";
+
+      const dessertPill = document.getElementById("dessert-bonus-pill");
+      if (state.dessertWon) {
+        dessertPill.classList.remove("hidden");
+      } else {
+        dessertPill.classList.add("hidden");
+      }
+
+      MENU_CATEGORIES.forEach(cat => {
+        const isVegie = cat.theme === "vegie";
+        const section = document.createElement("div");
+        section.className = isVegie
+          ? "rounded-xl border-[2.5px] border-[#2D6A4F] bg-[#E9F7EF] p-3 shadow-[4px_4px_0_#2D6A4F] space-y-2.5"
+          : "space-y-2.5";
+
+        const header = document.createElement("div");
+        header.className = "flex items-baseline justify-between px-1";
+        header.innerHTML = `
+          <div>
+            <h3 class="font-display font-black text-lg ${isVegie ? "text-[#1B4332]" : "text-[#1B263B]"}">${cat.title}</h3>
+            <p class="text-[11px] font-bold ${isVegie ? "text-[#2D6A4F]" : "text-[#1B263B]/70"}">${cat.subtitle}</p>
+          </div>
+          ${cat.isMainCategory ? `<span class="text-[10px] font-black px-2 py-0.5 rounded border border-[#1B263B] bg-[#FFE66D] text-[#1B263B]">חובה לבחור 1</span>` : ""}
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 gap-2.5";
+
+        cat.items.forEach(item => {
+          const isSelected = state.selectedIds.has(item.id);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `w-full text-right p-3 rounded-lg border-2 flex items-center justify-between gap-3 transition-all ${
+            isSelected
+              ? isVegie
+                ? "bg-[#D8F3DC] border-[#1B4332] shadow-[2px_2px_0_#1B4332] translate-x-[-1px] translate-y-[-1px]"
+                : "bg-[#FFF3B0] border-[#1B263B] shadow-[2px_2px_0_#1B263B] translate-x-[-1px] translate-y-[-1px]"
+              : isVegie
+                ? "bg-white border-[#2D6A4F] shadow-[3px_3px_0_#2D6A4F]"
+                : "bg-white border-[#1B263B] shadow-[3px_3px_0_#1B263B]"
+          }`;
+
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-md border-2 border-[#1B263B] bg-[#F8FAFC] flex items-center justify-center text-2xl shrink-0">
+                ${item.emoji}
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-black text-base text-[#1B263B] leading-tight truncate">${item.name}</div>
+                <div class="text-xs font-semibold text-[#1B263B]/70 truncate">${item.desc}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-display font-black text-sm px-2 py-1 rounded border-2 border-[#1B263B] ${
+                isSelected ? "bg-[#FFE66D] text-[#1B263B]" : "bg-[#CFE8FF] text-[#1B263B]"
+              }">
+                ${item.price} 🪙
+              </span>
+              <div class="w-7 h-7 rounded border-2 flex items-center justify-center font-black text-sm ${
+                isSelected
+                  ? "bg-[#22C55E] border-[#14532D] text-white"
+                  : "bg-white border-[#1B263B]/40 text-transparent"
+              }">
+                ✓
+              </div>
+            </div>
+          `;
+
+          card.addEventListener("click", () => toggleMenuItem(item.id));
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+
+      updateCoinsUI();
+    }
+
+    function toggleMenuItem(itemId) {
+      const item = ITEMS_MAP[itemId];
+      if (!item) return;
+
+      if (state.selectedIds.has(itemId)) {
+        state.selectedIds.delete(itemId);
+        state.spentCoins -= item.price;
+      } else {
+        const remaining = getRemainingCoins();
+        if (remaining === 0 || item.price > remaining) {
+          showToast("איזה באסה, נגמרו לך המטבעות", "error");
+          return;
+        }
+        state.selectedIds.add(itemId);
+        state.spentCoins += item.price;
+      }
+
+      renderMenu();
+    }
+
+    function hasMainSelected() {
+      for (const id of state.selectedIds) {
+        if (ITEMS_MAP[id]?.isMainCategory) return true;
+      }
+      return false;
+    }
+
+    document.getElementById("btn-menu-to-songs").addEventListener("click", () => {
+      if (!hasMainSelected()) {
+        showToast("צריך לבחור לפחות מנה עיקרית אחת (או Vegie BBQ 🌱)!", "warning");
+        return;
+      }
+      showScreen(4);
+    });
+
+    // =========================================================================
+    // SCREEN 4: SONGS
+    // =========================================================================
+    document.getElementById("btn-songs-back").addEventListener("click", () => {
+      showScreen(3);
+    });
+
+    document.getElementById("btn-songs-to-cart").addEventListener("click", () => {
+      showScreen(5);
+    });
+
+    // =========================================================================
+    // SCREEN 5: CART & SUBMISSION
+    // =========================================================================
+    function buildSummaryGroups() {
+      const groups = [];
+      MENU_CATEGORIES.forEach(cat => {
+        const chosen = cat.items.filter(item => state.selectedIds.has(item.id));
+        if (chosen.length > 0) {
+          groups.push({ title: cat.title, items: chosen });
+        }
+      });
+      return groups;
+    }
+
+    function renderCart() {
+      document.getElementById("cart-guest-label").textContent = `עבור: ${state.guestName}`;
+      document.getElementById("cart-remaining-coins").textContent = `${getRemainingCoins()} 🪙`;
+
+      const listEl = document.getElementById("cart-summary-list");
+      listEl.innerHTML = "";
+      const groups = buildSummaryGroups();
+
+      if (groups.length === 0) {
+        listEl.innerHTML = `<p class="text-sm font-bold text-[#E63946] text-center">לא נבחרו מנות עדיין.</p>`;
+      } else {
+        groups.forEach(group => {
+          const box = document.createElement("div");
+          box.className = "border-b border-[#1B263B]/15 pb-2.5 last:border-b-0 last:pb-0";
+          box.innerHTML = `
+            <div class="text-xs font-black text-[#1B263B]/70 mb-1">${group.title}</div>
+            <div class="space-y-1">
+              ${group.items.map(i => `
+                <div class="flex items-center justify-between text-sm font-bold text-[#1B263B]">
+                  <span>${i.emoji} ${i.name}</span>
+                  <span class="font-display font-black">${i.price} 🪙</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          listEl.appendChild(box);
+        });
+      }
+
+      const dessertRow = document.getElementById("cart-dessert-row");
+      dessertRow.classList.toggle("hidden", !state.dessertWon);
+
+      const songsFiltered = state.songs.filter(Boolean);
+      const songsBox = document.getElementById("cart-songs-box");
+      const songsList = document.getElementById("cart-songs-list");
+      if (songsFiltered.length > 0) {
+        songsBox.classList.remove("hidden");
+        songsList.innerHTML = songsFiltered.map(s => `<li>${s}</li>`).join("");
+      } else {
+        songsBox.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btn-cart-back").addEventListener("click", () => {
+      showScreen(4);
+    });
+
+    document.getElementById("btn-submit-order").addEventListener("click", async () => {
+      if (!state.guestName.trim()) {
+        showToast("חסר שם! חזרי למסך הפתיחה.", "error");
+        showScreen(1);
+        return;
+      }
+      if (!hasMainSelected()) {
+        showToast("חובה לבחור לפחות מנה עיקרית אחת!", "error");
+        showScreen(3);
+        return;
+      }
+
+      syncDraftInputsToState();
+
+      const mainsArr = [];
+      const sidesArr = [];
+      const drinksArr = [];
+
+      state.selectedIds.forEach(id => {
+        const item = ITEMS_MAP[id];
+        if (!item) return;
+        if (item.categoryId === "mains" || item.categoryId === "vegie") {
+          mainsArr.push(item.categoryId === "vegie" ? `${item.name} (Vegie)` : item.name);
+        } else if (item.categoryId === "drinks") {
+          drinksArr.push(item.name);
+        } else {
+          sidesArr.push(item.name);
+        }
+      });
+
+      if (state.dessertWon) {
+        drinksArr.push("זריקת הקינוח (בונוס 🍰)");
+      }
+
+      const payload = {
+        timestamp: new Date().toLocaleString("he-IL"),
+        name: state.guestName,
+        mains: mainsArr.join(", "),
+        sides: sidesArr.join(", "),
+        drinks: drinksArr.join(", "),
+        notes: state.notes,
+        songs: state.songs.filter(Boolean).join(" | "),
+        games: "",
+        remainingCoins: getRemainingCoins()
+      };
+
+      const submitBtn = document.getElementById("btn-submit-order");
+      const submitText = document.getElementById("submit-btn-text");
+      submitBtn.disabled = true;
+      submitText.textContent = "שולח למנגל... ⏳";
+
+      let isDemo = false;
+      try {
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+          isDemo = true;
+          await new Promise(r => setTimeout(r, 600));
+        } else {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error("Order submission error:", err);
+        showToast("שגיאת תקשורת זמנית, מציג אישור מקומי.", "warning");
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = "שלח הזמנה למנגל 🔥";
+      }
+
+      renderConfirmation(payload, isDemo);
+      showScreen(6);
+      launchConfetti(110);
+    });
+
+    // =========================================================================
+    // SCREEN 6: CONFIRMATION
+    // =========================================================================
+    function renderConfirmation(payload, isDemo) {
+      document.getElementById("confirm-guest-greeting").textContent =
+        `תודה ${state.guestName}! מחכים לך בפארק הירקון ב-10.1.27 🎉`;
+
+      document.getElementById("demo-mode-notice").classList.toggle("hidden", !isDemo);
+
+      const content = document.getElementById("confirm-summary-content");
+      content.innerHTML = `
+        <div class="bg-[#F8FAFC] border-2 border-[#1B263B] rounded-lg p-3 space-y-1.5">
+          <div><span class="font-black text-[#1B263B]/70">עיקריות:</span> <span class="font-bold text-[#1B263B]">${payload.mains || "-"}</span></div>
+          ${payload.sides ? `<div><span class="font-black text-[#1B263B]/70">תוספות ומיוחדים:</span> <span class="font-bold text-[#1B263B]">${payload.sides}</span></div>` : ""}
+          ${payload.drinks ? `<div><span class="font-black text-[#1B263B]/70">שתייה וקינוח:</span> <span class="font-bold text-[#1B263B]">${payload.drinks}</span></div>` : ""}
+          ${payload.songs ? `<div><span class="font-black text-[#1B263B]/70">שירים לפלייליסט:</span> <span class="font-bold text-[#1B263B]">${payload.songs}</span></div>` : ""}
+          ${payload.notes ? `<div><span class="font-black text-[#1B263B]/70">הערות:</span> <span class="font-bold text-[#1B263B]">${payload.notes}</span></div>` : ""}
+          <div><span class="font-black text-[#1B263B]/70">יתרת מטבעות שנותרה:</span> <span class="font-display font-black text-[#1B263B]">${payload.remainingCoins} 🪙</span></div>
+        </div>
+      `;
+    }
+
+    document.getElementById("btn-play-more-fun").addEventListener("click", () => {
+      state.funMode = true;
+      state.funCoins = 0;
+      showScreen(2);
+    });
+  </script>
+</body>
+</html>
