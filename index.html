@@ -705,6 +705,191 @@
   </main>
 
   <script>
+    // ==========================================
+// 8-BIT SOUND ENGINE (Web Audio API)
+// ==========================================
+const SoundFX = (() => {
+  let ctx = null;
+  let isMuted = false;
+  let musicTimer = null;
+  let musicStep = 0;
+  let chargeOsc = null;
+  let chargeGain = null;
+  let chargeTimer = null;
+
+  function ensureCtx() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  function playTone(freq, dur, type = "square", vol = 0.06, delay = 0) {
+    if (isMuted) return;
+    const c = ensureCtx();
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+    gain.gain.setValueAtTime(vol, c.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(c.currentTime + delay);
+    osc.stop(c.currentTime + delay + dur);
+  }
+
+  // 1. מוזיקת רקע 8-ביט בסגנון רטרו / מריו (לולאה)
+  const melody = [
+    659, 659, 0, 659, 0, 523, 659, 0,
+    784, 0, 0, 0, 392, 0, 0, 0,
+    523, 0, 0, 392, 0, 0, 330, 0,
+    0, 440, 0, 494, 0, 466, 440, 0,
+    392, 659, 784, 880, 0, 698, 784, 0,
+    659, 0, 523, 587, 494, 0, 0, 0
+  ];
+
+  function startMusic() {
+    if (musicTimer || isMuted) return;
+    ensureCtx();
+    musicTimer = setInterval(() => {
+      if (isMuted) return;
+      const note = melody[musicStep % melody.length];
+      if (note > 0) {
+        playTone(note, 0.11, "square", 0.025);
+        if (musicStep % 2 === 0) playTone(note / 2, 0.14, "triangle", 0.02);
+      }
+      musicStep++;
+    }, 150);
+  }
+
+  function stopMusic() {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    if (isMuted) {
+      stopMusic();
+      stopCharge();
+    } else {
+      startMusic();
+    }
+    return isMuted;
+  }
+
+  // 2. צליל טעינה/לחיצה שעולה בגובה ככל שמחזיקים יותר
+  function startCharge() {
+    if (isMuted) return;
+    stopCharge();
+    const c = ensureCtx();
+    chargeOsc = c.createOscillator();
+    chargeGain = c.createGain();
+    chargeOsc.type = "sawtooth";
+    chargeOsc.frequency.setValueAtTime(180, c.currentTime);
+    chargeGain.gain.setValueAtTime(0.04, c.currentTime);
+    chargeOsc.connect(chargeGain);
+    chargeGain.connect(c.destination);
+    chargeOsc.start();
+    let pitch = 180;
+    chargeTimer = setInterval(() => {
+      if (!chargeOsc) return;
+      pitch = Math.min(pitch + 32, 920);
+      chargeOsc.frequency.setTargetAtTime(pitch, c.currentTime, 0.03);
+    }, 45);
+  }
+
+  function stopCharge() {
+    clearInterval(chargeTimer);
+    chargeTimer = null;
+    if (chargeOsc) {
+      try {
+        chargeOsc.stop();
+        chargeOsc.disconnect();
+      } catch (_) {}
+      chargeOsc = null;
+      chargeGain = null;
+    }
+  }
+
+  // 3. סאונד סוויש (קליעה!)
+  function playSwish() {
+    if (isMuted) return;
+    const c = ensureCtx();
+    // רעש לבן מסונן לרשת הסל
+    const bufSize = c.sampleRate * 0.28;
+    const buf = c.createBuffer(1, bufSize, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = c.createBufferSource();
+    noise.buffer = buf;
+
+    const filter = c.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1800, c.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(700, c.currentTime + 0.25);
+    filter.Q.value = 1.6;
+
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.22, c.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(c.destination);
+    noise.start();
+
+    // טרינג קטן של קבלת מטבע
+    playTone(988, 0.08, "square", 0.05, 0.04);
+    playTone(1319, 0.22, "square", 0.05, 0.11);
+  }
+
+  // 4. סאונד החטאה (בזז / פגיעה בטבעת)
+  function playMiss() {
+    if (isMuted) return;
+    playTone(220, 0.12, "sawtooth", 0.07, 0);
+    playTone(155, 0.24, "sawtooth", 0.07, 0.1);
+  }
+
+  // 5. קהל מריע + תרועת ניצחון (סיום נקודות / מסך סיכום)
+  function playCheer() {
+    if (isMuted) return;
+    const c = ensureCtx();
+    const dur = 1.7;
+    const bufSize = c.sampleRate * dur;
+    const buf = c.createBuffer(1, bufSize, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = c.createBufferSource();
+    noise.buffer = buf;
+
+    const filter = c.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1100, c.currentTime);
+    filter.Q.value = 0.7;
+
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.01, c.currentTime);
+    gain.gain.linearRampToValueAtTime(0.18, c.currentTime + 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(c.destination);
+    noise.start();
+
+    // אקורד חגיגי ברקע
+    [523, 659, 784, 1047].forEach((f, idx) => {
+      playTone(f, 0.35, "square", 0.04, idx * 0.08);
+    });
+  }
+
+  return { startMusic, stopMusic, toggleMute, startCharge, stopCharge, playSwish, playMiss, playCheer };
+})();
+
+// הפעלה אוטומטית של המוזיקה במגע הראשון של המשתמש (חובה באייפון)
+document.addEventListener("pointerdown", () => SoundFX.startMusic(), { once: true });
     // =========================================================================
     // GOOGLE SHEETS INTEGRATION (Backend)
     // הדביקי כאן את כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec)
